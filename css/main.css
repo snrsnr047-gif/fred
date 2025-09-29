@@ -1,0 +1,143 @@
+@charset "UTF-8";
+
+:root{
+  --main-coler:#e70017;
+  --sub-font:"Mont", sans-serif;
+}
+
+body{font-family: "Pretendard", sans-serif; font-size: 1.6rem; line-height: 1.5; color: #000; overflow-x: hidden;}/*sticky 있으 때는 #wrap에, 있으면 body에 overflow-x: hidden처리*/
+/*#wrap{overflow: hidden;}*//*가로스크롤 방지*/
+.inner{max-width: 1640px; padding: 0 20px; margin: 0 auto;}
+
+/*header*/
+#header{position: absolute; left: 0; top: 0; z-index: 2; width: 100%; padding-top: 40px;}
+/*body를 기준으로 잡고 ab, ab잡는 순간 width 100% 깨짐*/
+/*slide에 가려짐 - z-index*/
+#header .inner{display: flex; justify-content: space-between; align-items: center;}
+/*줄넘김x - flex*/
+/*align-items center - 세로정렬*/
+#header h1 img{width: 200px;}
+#header .gnb{display: flex; color: #fff;}
+#header .gnb > li > a{display: block; font-size: 2rem; padding: 10px 40px;}
+#header .gnb > li{position: relative;}/*2차메뉴(depth)의 기준*/
+#header .gnb > li .depth2{background: #fff; color: #000; padding: 20px; position: absolute; width: 180px; left: calc(50% - 90px); border-radius: 10px; display: none;}/*left 값 - */
+#header .gnb > li:hover .depth2{display: block;}
+#header .gnb > li .depth2 li a{display: block; padding: 5px;}
+#header .gnb > li .depth2 li a:hover{color: var(--main-coler);}
+
+#header .btn_ham{border: 0; background: transparent; cursor: pointer; display: none;}
+
+.mgnb_wrap{position: fixed; left: 0; top: 0; width: 100%; height: 100%; padding: 100px 30px 0; display: none; background: #fff;}
+.mgnb{border-top: 1px solid #000;}
+.mgnb > li {border-bottom: 1px solid #ccc; font-size: 2rem; padding: 10px;}
+.mgnb_close{position: absolute; right: 30px; top: 50px; border: 0; background: transparent; cursor: pointer;}
+
+@media(max-width:1024px){
+  #header .gnb{display: none;}
+  #header .btn_ham{display: block;}
+}
+
+/*banner*/
+.banner ul li{height: 100vh; position: relative;}/*디바이스 높이 100%*/ 
+/*relative를 어디다 주느냐의 문제*/
+.banner ul .banner1{background: url(../images/banner1.png) no-repeat center / cover;}
+.banner ul .banner2{background: url(../images/banner2.jpg) no-repeat center / cover;}
+.banner ul .banner3{background: url(../images/banner3.png) no-repeat center / cover;}/*banner1,2,3,3,3..... - nth-chlid랑 slide 충돌 - class지정으로 처리*/
+/*swiper-slide에 배경이미지는 클래스명을 추가해서 처리할 것*/
+.banner ul li .banner_txt{position: absolute; left: 8.333vw; bottom: 10.416vw; color: #fff; font-size: 3rem;}/*200/1920*100 */
+.banner ul li .banner_txt h3{font-size: 7rem; line-height: 1.2; padding-bottom: 20px;}
+.banner .swiper-pagination{top: auto; bottom: 5.2083vw; height: 2px; width: 83.333vw; left: 50%; transform: translateX(-50%);}/*height로 굵기 지정가능*/
+.banner .swiper-pagination-progressbar-fill{background: #fff;}
+
+@media(max-width:1200px){
+  .banner ul li .banner_txt{font-size: 2.5rem;}
+  .banner ul li .banner_txt h3{font-size: 5rem;}
+}
+@media(max-width:1000px){
+  .banner ul .banner1{background: url(../images/banner1_mo.png) no-repeat center / cover;}
+.banner ul .banner2{background: url(../images/banner2_mo.png) no-repeat center / cover;}
+.banner ul .banner3{background: url(../images/banner3_mo.png) no-repeat center / cover;}
+}
+@media(max-width:650px){
+  .banner ul li .banner_txt{font-size: 2rem;}
+  .banner ul li .banner_txt h3{font-size: 3rem;}
+}
+
+section h2{font-family: var(--sub-font); font-size: 6rem; text-transform: capitalize; margin-bottom: 50px; line-height: 1.2;}
+section h2 span{color: var(--main-coler);}
+.margin200{margin: 200px 0;}
+.btn_more{display: inline-block; background: #000; color: #fff; padding: 10px 100px; border-radius: 50px;}
+
+@media(max-width:12000px){
+  section h2{font-size: 5rem;}
+.btn_more{padding: 10px 40px;}
+.margin200{margin: 100px 0;}
+}
+
+.menu{text-align: center;}
+.menu ul li a{display: grid; gap: 20px;}
+.menu ul li img{width: 100%;}
+.menu ul li strong{font-size: 3rem;}
+.menu ul li span{color: var(--main-coler); font-weight: 700; font-size: 1.8rem;}
+
+.menu .swiper-slide{transform: scale(0.8,0.8); transition: opacity 0.5s,transform 0.5s; opacity: 0.5;}/*부 드러운 이펙트, 투명도*//*transition 개별지정 가능*/
+.menu .swiper-slide-active{transform: scale(1,1); opacity: 1;}*//*활성화*/
+/*swiper 자체에 {overflow:hidden} 붙어있음 - 활성화 확장보다 기존걸 축소시키는 편이 좋음. 아니면 다 짤려나감*/
+@media(max-width:900px){
+  .menu ul li strong{font-size: 2rem;}
+  .menu ul li span{font-size: 1.6rem;}
+}
+/*story*/
+.story .inner{display: grid; grid-template-columns: 60% auto; gap: 100px; align-items: center;}/*반응형 - 퍼센트나 vw로*//* 960/1600*100 = 60% *//*grid 처리 - align-items center처리*/
+.story video{width: 100%; border-radius: 30px;}
+.story .story_txt p{opacity: 0.5; font-size: 2rem; margin-top: 50px;}
+
+@media(max-width:1200px){
+.story .inner{grid-template-columns: 100%;} /*100%=1fr=auto*//*order변경 video 1->2 txt 2->1 */
+.story .story_txt{order: 1; text-align: center;}
+.story .story_video{order: 2;}
+}
+
+.event > div:nth-child(2){text-align: center;}
+.event .inner{display: grid; grid-template-columns: 400px auto;}
+.event .event_list{display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.60416vw;}
+.event .event_title{height: 300px; position: sticky; top: 100px;}
+.event .event_list > div:nth-child(odd){margin-top: 100px;}
+.event .event_list img{width: 100%;}
+.event .event_list .event_item{border: 1px solid #ccc; border-radius: 30px; overflow: hidden; margin-bottom: 2.60416vw;}
+.event .event_list .event_item dl{padding: 30px;}
+.event .event_list .event_item dl dt{font-size: 2rem; font-weight: 700;}
+.event .event_list .event_item dl dd{color: #999; padding-top: 10px;}
+
+@media(max-width:1350px){
+  .event .inner{grid-template-columns: 100%;}
+  .event .event_title{position: static; text-align: center; height: auto; margin-bottom: 30px;}
+  .event .event_title br{display: none;}
+}
+
+@media(max-width:1000px){
+  .event .event_list > div:last-child{display: none;}
+  .event .event_list{grid-template-columns: 1fr 1fr;}
+}
+
+@media(max-width:650px){
+  .event .event_list > div:nth-child(2){display: none;}
+  .event .event_list{grid-template-columns: 1fr;}
+.event .event_list > div:nth-child(odd){margin-top: 0;}
+}
+
+.store {background: url(../images/search_bg.png) no-repeat center / cover; text-align: center; padding: 200px 20px; color: #fff;}
+.store fieldset{border: 0;}
+.store legend{display: none;}
+.store .input_box{background: #fff; display: grid; max-width: 840px; grid-template-columns: auto 60px; margin: 0 auto; border-radius: 100px; overflow: hidden; padding: 5px;}
+.store input[type="text"]{border: 0; padding: 0 20px; font-family: inherit; outline: none;}
+.store input::placeholder{color: #999;}
+.store input[type="submit"] {border: 0; height: 60px; background: #000 url(../images/btn_search.png) no-repeat center; border-radius: 50%; cursor: pointer; font-size: 0;}
+
+@media(max-width:1200px){
+  .store{padding: 150px 0;}
+}
+
+@media(max-width:650px){
+  .store{padding: 100px 0;}
+}
